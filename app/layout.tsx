@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { ChatCircle } from "@phosphor-icons/react/ssr";
 import { Suspense } from "react";
+import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
+import { BackgroundLayer } from "@/components/background-layer";
 import { ChatWidget } from "@/components/chat-widget";
+import { ChatUIProvider } from "@/components/chat-state";
+import { CustomCursor } from "@/components/custom-cursor";
+import { ExperienceName, HeroName } from "@/components/middle-name";
 import { MotionProvider } from "@/components/motion-provider";
-import { SiteFooter } from "@/components/site-footer";
+import { ScrollProgress } from "@/components/scroll-progress";
 import { SiteHeader } from "@/components/site-header";
 import { profile } from "@/content/profile";
 import "./globals.css";
@@ -19,38 +22,37 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const displaySans = Bricolage_Grotesque({
+  variable: "--font-display-sans",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+});
+
 export const metadata: Metadata = {
   title: `${profile.name} — ${profile.role}`,
   description: profile.pitch,
 };
 
-function ChatLauncherFallback() {
-  return (
-    <button
-      type="button"
-      className="fixed right-4 bottom-4 z-30 inline-flex size-14 items-center justify-center rounded-full bg-foreground text-background shadow-[inset_0_1px_0_rgb(255_255_255/0.35)] md:right-6 md:bottom-6"
-      aria-label="Open chat"
-    >
-      <ChatCircle size={22} weight="light" aria-hidden="true" />
-    </button>
-  );
-}
-
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${displaySans.variable} h-full antialiased`}
     >
       <body className="min-h-full">
-        <div aria-hidden="true" className="site-grid pointer-events-none fixed inset-0 -z-10" />
+        <BackgroundLayer />
         <MotionProvider>
-          <SiteHeader />
-          <main id="content">{children}</main>
-          <SiteFooter />
-          <Suspense fallback={<ChatLauncherFallback />}>
-            <ChatWidget />
-          </Suspense>
+          <ChatUIProvider>
+            <ScrollProgress />
+            <CustomCursor />
+            <SiteHeader />
+            <HeroName />
+            <ExperienceName />
+            <main id="content">{children}</main>
+            <Suspense fallback={null}>
+              <ChatWidget />
+            </Suspense>
+          </ChatUIProvider>
         </MotionProvider>
       </body>
     </html>

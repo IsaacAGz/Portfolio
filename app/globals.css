@@ -1,20 +1,19 @@
 @import "tailwindcss";
 
 /*
-  The page stays near-black. The hero is a cooler, lighter field so the portrait can sit in it.
-  One accent, cool cyan, used for focus and hover only.
-  Z-index: the page grid is -z-10, the hero sticks at z-0, the page sheet covers it at z-10, the nav is z-20, and the chat is z-30.
-  Corner rule: nav and buttons are pills; work cards use a 2rem shell.
+  Fluid white base with one bright orange accent. Dark "ink" bands flip the tokens for contrast.
+  Layers: body canvas < .flow-bg (fixed blobs, z -10) < shapes (z -5) < page content < scroll bar (z 40) < cursor (z 50).
 */
 
 :root {
-  --background: #08090b;
-  --foreground: #ececee;
-  --muted: #a1a1aa;
-  --accent: #3aafa4;
-  --grid: rgb(255 255 255 / 0.045);
-  --nav: rgb(8 9 11 / 0.82);
-  color-scheme: dark;
+  --background: #fbfaf7;
+  --foreground: #0f0e0d;
+  --muted: #5f5a54;
+  --accent: #c2613f;
+  --accent-soft: #f1c7b3;
+  --line: rgb(15 14 13 / 0.1);
+  --nav: rgb(251 250 247 / 0.78);
+  color-scheme: light;
 }
 
 @theme inline {
@@ -24,6 +23,7 @@
   --color-accent: var(--accent);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-display-sans);
 }
 
 html {
@@ -35,21 +35,131 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), sans-serif;
+  overflow-x: hidden;
 }
 
-/* Atmosphere only. Fades out so it does not read as a full-page crosshair. */
-.site-grid {
-  background-image:
-    linear-gradient(to right, var(--grid) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
-  background-size: 80px 80px;
-  mask-image: radial-gradient(ellipse at 50% 20%, black 10%, transparent 72%);
+/* Dark band: same tokens, inverted. */
+.ink {
+  --background: #0f0e0d;
+  --foreground: #fbfaf7;
+  --muted: #b9b2aa;
+  --accent: #e08a6a;
+  --line: rgb(251 250 247 / 0.14);
+  background: var(--background);
+  color: var(--foreground);
 }
 
-/* Frosted-glass approximation for the nav. Not Apple Liquid Glass. */
+/* Fixed, flowing background: soft blobs that drift slowly. Sits under everything. */
+.flow-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--background);
+}
+
+.flow-blob {
+  position: absolute;
+  border-radius: 46% 54% 38% 62% / 55% 42% 58% 45%;
+  filter: blur(60px);
+  opacity: 0.55;
+  animation: flow-morph 22s ease-in-out infinite alternate;
+}
+
+.flow-blob-a {
+  width: 46vw;
+  height: 46vw;
+  left: -10vw;
+  top: -12vw;
+  background: radial-gradient(circle at 30% 30%, #f0c2ab, #faeae2 70%);
+}
+
+.flow-blob-b {
+  width: 40vw;
+  height: 40vw;
+  right: -12vw;
+  top: 30vh;
+  background: radial-gradient(circle at 60% 40%, #e9a88c, #fdf4ef 72%);
+  animation-duration: 28s;
+  animation-delay: -6s;
+}
+
+.flow-blob-c {
+  width: 36vw;
+  height: 36vw;
+  left: 30vw;
+  bottom: -18vw;
+  background: radial-gradient(circle at 50% 50%, #f3cdb9, #fdf8f4 72%);
+  animation-duration: 26s;
+  animation-delay: -12s;
+}
+
+@keyframes flow-morph {
+  0% {
+    border-radius: 46% 54% 38% 62% / 55% 42% 58% 45%;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    border-radius: 58% 42% 62% 38% / 40% 60% 40% 60%;
+    transform: translate3d(4vw, -3vh, 0) rotate(18deg);
+  }
+  100% {
+    border-radius: 40% 60% 50% 50% / 60% 40% 55% 45%;
+    transform: translate3d(-3vw, 4vh, 0) rotate(-10deg);
+  }
+}
+
+/* Decorative 3D-ish objects. Drift loops live here; pointer parallax is applied in JS. */
+.shape {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.shape-sphere {
+  border-radius: 9999px;
+  background: radial-gradient(circle at 32% 28%, #f4d3c2 0%, #d9825f 28%, #c2613f 60%, #7a3320 100%);
+  box-shadow: inset -14px -18px 30px rgb(120 35 0 / 0.35), 0 30px 60px -20px rgb(194 97 63 / 0.45);
+}
+
+.shape-ring {
+  border-radius: 9999px;
+  border: 14px solid rgb(194 97 63 / 0.85);
+  box-shadow: 0 20px 40px -18px rgb(194 97 63 / 0.5);
+}
+
+.shape-capsule {
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #0f0e0d 0%, #2b2622 100%);
+  box-shadow: 0 24px 40px -20px rgb(15 14 13 / 0.45);
+}
+
+.shape-blob {
+  border-radius: 42% 58% 61% 39% / 47% 36% 64% 53%;
+  background: linear-gradient(160deg, #d9896a, #c2613f);
+  box-shadow: 0 30px 60px -24px rgb(194 97 63 / 0.55);
+  animation: flow-morph 14s ease-in-out infinite alternate;
+}
+
+.shape-float {
+  animation: shape-bob 9s ease-in-out infinite;
+}
+
+@keyframes shape-bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -22px, 0) rotate(8deg);
+  }
+}
+
+/* Frosted nav. */
 .site-nav {
   background: var(--nav);
-  backdrop-filter: blur(20px) saturate(1.4);
+  backdrop-filter: blur(20px) saturate(1.2);
 }
 
 :focus-visible {
@@ -57,13 +167,25 @@ body {
   outline-offset: 3px;
 }
 
-/* Light hero surface. Tokens flip here so type and buttons stay readable on the pale field. */
+/* Custom cursor: only drawn on fine pointers, and only when motion is allowed. */
+.cursor-dot,
+.cursor-ring {
+  display: none;
+}
+
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .cursor-dot,
+  .cursor-ring {
+    display: block;
+  }
+
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
 .hero-stage {
-  --hero: #e6e8ee;
-  --background: #e6e8ee;
-  --foreground: #14161c;
-  --muted: #3e4553;
-  background: var(--hero);
   color: var(--foreground);
 }
 
@@ -81,30 +203,39 @@ body {
   animation: hero-name-slide 64s linear infinite;
 }
 
-/* Opaque sheet so the dark page covers the sticky hero. Grid sits behind the sections. */
+/* Scrolling word band: two identical halves, so a -50% shift loops seamlessly. */
+@keyframes marquee-slide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee-slide 26s linear infinite;
+}
+
 .page-sheet {
-  background-color: var(--background);
+  background: transparent;
 }
 
-.page-sheet-grid {
-  background-image:
-    linear-gradient(to right, var(--grid) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
-  background-size: 80px 80px;
-  mask-image: radial-gradient(ellipse at 50% 12%, black 6%, transparent 62%);
-}
-
-.hero-grid {
-  background-image:
-    linear-gradient(to right, rgb(20 22 28 / 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(20 22 28 / 0.055) 1px, transparent 1px);
-  background-size: 80px 80px;
-  mask-image: radial-gradient(ellipse at 50% 42%, black 8%, transparent 72%);
+.hero-glow {
+  background: radial-gradient(ellipse at 50% 85%, rgb(194 97 63 / 0.18), transparent 60%);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .flow-blob,
+  .shape-blob,
+  .shape-float,
+  .marquee-track,
+  .hero-name-track {
+    animation: none;
   }
 
   .hero-stage {

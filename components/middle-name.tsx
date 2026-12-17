@@ -1,0 +1,106 @@
+"use client";
+
+import { motion, useMotionValue, useMotionValueEvent, useScroll } from "motion/react";
+import { useCallback, useEffect, useRef } from "react";
+import { profile } from "@/content/profile";
+
+/* Distance from the top of a locked section to the locked band. */
+const lockOffset = 40;
+
+/* One scrolling word band, fixed behind the page content and the portrait. It loops on its own clock. */
+function WordBand({
+  label,
+  y,
+  opacity,
+  bandRef,
+}: {
+  label: string;
+  y: ReturnType<typeof useMotionValue<number>>;
+  opacity?: ReturnType<typeof useMotionValue<number>>;
+  bandRef: React.RefObject<HTMLDivElement | null>;
+}) {
+  const half = (
+    <div className="flex shrink-0">
+      {[0, 1, 2].map((index) => (
+        <span key={index} className="px-[0.3em]">
+          {label}
+          <span className="px-[0.3em] opacity-60">—</span>
+        </span>
+      ))}
+    </div>
+  );
+
+  return (
+    <motion.div
+      ref={bandRef}
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-x-0 top-0 z-[-5] overflow-hidden text-foreground"
+      style={{ y, opacity }}
+    >
+      <div className="marquee-track flex w-max font-display text-[clamp(4.5rem,13vw,11rem)] leading-none font-bold tracking-[-0.04em] whitespace-nowrap">
+        {half}
+        {half}
+      </div>
+    </motion.div>
+  );
+}
+
+/* Your name. Starts at the middle of the screen behind the portrait, then locks above the About section. */
+export function HeroName() {
+  const ref = useRef<HTMLDivElement>(null);
+  const y = useMotionValue(0);
+  const { scrollY } = useScroll();
+
+  const update = useCallback(() => {
+    const height = ref.current?.offsetHeight ?? 0;
+    let next = window.innerHeight * 0.5 - height / 2;
+    const about = document.getElementById("about");
+    if (about) {
+      next = Math.min(next, about.getBoundingClientRect().top + lockOffset);
+    }
+    y.set(next);
+  }, [y]);
+
+  useMotionValueEvent(scrollY, "change", update);
+  useEffect(() => {
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, [update]);
+
+  return <WordBand label={profile.name} y={y} bandRef={ref} />;
+}
+
+/* "Experience". Stays hidden behind the Skills stripe, appears once the stripe has passed,
+   then locks above the Experience section. */
+export function ExperienceName() {
+  const ref = useRef<HTMLDivElement>(null);
+  const y = useMotionValue(0);
+  const opacity = useMotionValue(0);
+  const { scrollY } = useScroll();
+
+  const update = useCallback(() => {
+    const height = ref.current?.offsetHeight ?? 0;
+    let next = window.innerHeight * 0.5 - height / 2;
+    const experience = document.getElementById("experience");
+    if (experience) {
+      next = Math.min(next, experience.getBoundingClientRect().top + lockOffset);
+    }
+    y.set(next);
+
+    /* Hidden until the Skills stripe reaches the band. Covered and passed both count as visible,
+       because the stripe hides the band while it is covered. */
+    const skills = document.getElementById("skills");
+    const reached = skills ? skills.getBoundingClientRect().top <= window.innerHeight * 0.5 - height / 2 : false;
+    opacity.set(reached ? 1 : 0);
+  }, [y, opacity]);
+
+  useMotionValueEvent(scrollY, "change", update);
+  useEffect(() => {
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, [update]);
+
+  return <WordBand label="Experience" y={y} opacity={opacity} bandRef={ref} />;
+}

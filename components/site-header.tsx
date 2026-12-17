@@ -1,18 +1,15 @@
 "use client";
 
 import { List, X } from "@phosphor-icons/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useId, useState } from "react";
+import { ChatLauncher } from "@/components/chat-widget";
 import { profile } from "@/content/profile";
 import { sections, type SectionId } from "@/lib/sections";
 
 const navSections = sections.filter((section) => section.id !== "hero");
 
-function linkClass(active: boolean) {
-  return active
-    ? "bg-white/10 text-foreground"
-    : "text-muted hover:bg-white/5 hover:text-foreground";
-}
-
+/* One dark menu bar: name, section links and the agent button. */
 export function SiteHeader() {
   const [activeId, setActiveId] = useState<SectionId>("hero");
   const [open, setOpen] = useState(false);
@@ -81,12 +78,11 @@ export function SiteHeader() {
         Skip to content
       </a>
       <nav aria-label="Sections" className="relative mx-auto max-w-6xl">
-        <div className="site-nav flex h-14 items-center justify-between gap-4 rounded-full border border-white/10 px-2 shadow-[inset_0_1px_0_rgb(255_255_255/0.14)]">
+        <div className="flex h-14 items-center justify-between gap-3 rounded-full bg-foreground pr-2 pl-2 text-background shadow-[0_18px_40px_-18px_rgb(15_14_13/0.6)]">
           <a
             href="#hero"
-            aria-current={activeId === "hero" ? "true" : undefined}
             onClick={() => goTo("hero")}
-            className="shrink-0 rounded-full px-3 text-sm font-medium tracking-tight text-foreground"
+            className="shrink-0 rounded-full px-3 font-display text-xl font-bold tracking-tight text-background"
           >
             {profile.name}
           </a>
@@ -94,12 +90,22 @@ export function SiteHeader() {
             {navSections.map((section) => {
               const active = activeId === section.id;
               return (
-                <li key={section.id}>
+                <li key={section.id} className="relative">
+                  {active ? (
+                    <motion.span
+                      layoutId="nav-pill"
+                      className="absolute inset-0 rounded-full bg-accent"
+                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                    />
+                  ) : null}
                   <a
                     href={`#${section.id}`}
                     aria-current={active ? "true" : undefined}
                     onClick={() => goTo(section.id)}
-                    className={`inline-flex h-9 items-center rounded-full px-3 text-sm transition-colors duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${linkClass(active)}`}
+                    data-cursor
+                    className={`relative inline-flex h-9 items-center rounded-full px-3 text-sm transition-colors duration-500 ${
+                      active ? "text-background" : "text-background/65 hover:text-background"
+                    }`}
                   >
                     {section.label}
                   </a>
@@ -107,43 +113,54 @@ export function SiteHeader() {
               );
             })}
           </ul>
-          <button
-            type="button"
-            className="mr-1 inline-flex h-9 items-center gap-2 rounded-full px-3 text-sm text-foreground md:hidden"
-            aria-expanded={open}
-            aria-controls={menuId}
-            onClick={() => setOpen((current) => !current)}
-          >
-            {open ? "Close" : "Sections"}
-            {open ? (
-              <X size={16} weight="light" aria-hidden="true" />
-            ) : (
-              <List size={16} weight="light" aria-hidden="true" />
-            )}
-          </button>
+          <div className="flex items-center gap-1">
+            <ChatLauncher />
+            <button
+              type="button"
+              className="inline-flex h-9 items-center gap-2 rounded-full px-3 text-sm text-background md:hidden"
+              aria-expanded={open}
+              aria-controls={menuId}
+              onClick={() => setOpen((current) => !current)}
+            >
+              {open ? "Close" : "Sections"}
+              {open ? (
+                <X size={16} weight="light" aria-hidden="true" />
+              ) : (
+                <List size={16} weight="light" aria-hidden="true" />
+              )}
+            </button>
+          </div>
         </div>
-        {open ? (
-          <ul
-            id={menuId}
-            className="site-nav absolute inset-x-0 top-[calc(100%+0.5rem)] flex flex-col rounded-3xl border border-white/10 p-2 md:hidden"
-          >
-            {navSections.map((section) => {
-              const active = activeId === section.id;
-              return (
-                <li key={section.id}>
-                  <a
-                    href={`#${section.id}`}
-                    aria-current={active ? "true" : undefined}
-                    onClick={() => goTo(section.id)}
-                    className={`flex h-11 items-center rounded-2xl px-4 text-sm ${linkClass(active)}`}
-                  >
-                    {section.label}
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        ) : null}
+        <AnimatePresence>
+          {open ? (
+            <motion.ul
+              id={menuId}
+              initial={{ opacity: 0, y: -8, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -8, scale: 0.98 }}
+              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+              className="absolute inset-x-0 top-[calc(100%+0.5rem)] flex origin-top flex-col rounded-3xl bg-foreground p-2 text-background md:hidden"
+            >
+              {navSections.map((section) => {
+                const active = activeId === section.id;
+                return (
+                  <li key={section.id}>
+                    <a
+                      href={`#${section.id}`}
+                      aria-current={active ? "true" : undefined}
+                      onClick={() => goTo(section.id)}
+                      className={`flex h-11 items-center rounded-2xl px-4 text-sm ${
+                        active ? "bg-accent text-background" : "text-background/70 hover:bg-background/10 hover:text-background"
+                      }`}
+                    >
+                      {section.label}
+                    </a>
+                  </li>
+                );
+              })}
+            </motion.ul>
+          ) : null}
+        </AnimatePresence>
       </nav>
     </header>
   );
