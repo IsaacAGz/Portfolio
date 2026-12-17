@@ -46,3 +46,6 @@ PLAN.md
 AGENTS.md
 .env
 experience/
+# Cloudflare build output
+/.open-next/
+/.wrangler/
