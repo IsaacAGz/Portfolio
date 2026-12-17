@@ -1,5 +1,5 @@
 import { ArrowUpRight } from "@phosphor-icons/react/ssr";
-import Image from "next/image";
+import { ParallaxImage } from "@/components/parallax";
 import { ProjectShell } from "@/components/project-shell";
 import { SectionFrame } from "@/components/section-frame";
 import { profile } from "@/content/profile";
@@ -41,17 +41,11 @@ function ProjectLinks({
 function ProjectFrame({ image, name }: { image?: string; name: string }) {
   return (
     <div
-      className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/10"
+      className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-foreground/10"
       aria-hidden={image ? undefined : true}
     >
       {image ? (
-        <Image
-          src={image}
-          alt={name}
-          fill
-          sizes="(min-width: 768px) 22rem, 100vw"
-          className="object-cover object-top"
-        />
+        <ParallaxImage src={image} alt={name} sizes="(min-width: 768px) 22rem, 100vw" />
       ) : null}
     </div>
   );
@@ -81,8 +75,8 @@ function ProjectBody({
       <h3
         className={
           featured
-            ? "text-3xl font-medium tracking-tight text-foreground md:text-4xl"
-            : "text-2xl font-medium tracking-tight text-foreground"
+            ? "font-display text-5xl leading-none tracking-tight text-foreground md:text-6xl"
+            : "font-display text-3xl leading-tight tracking-tight text-foreground md:text-4xl"
         }
       >
         {name}
@@ -108,7 +102,7 @@ function ProjectCard({
 }) {
   return (
     <ProjectShell>
-      <div className="grid items-center gap-8 rounded-[calc(2rem-0.375rem)] bg-background p-8 shadow-[inset_0_1px_0_rgb(255_255_255/0.12)] md:grid-cols-[minmax(0,1fr)_minmax(16rem,22rem)] md:p-12">
+      <div className="grid items-center gap-8 rounded-[calc(2rem-0.375rem)] bg-background p-8 shadow-[inset_0_1px_0_rgb(255_255_255/0.6)] md:grid-cols-[minmax(0,1fr)_minmax(16rem,22rem)] md:p-12">
         <div>
           <ProjectBody
             name={project.name}
@@ -129,7 +123,7 @@ function ProjectCard({
 
 export function WorkSection() {
   return (
-    <SectionFrame id="work" title="Work">
+    <SectionFrame id="work" title="Work" marquee="Work">
       <div className="flex flex-col gap-4">
         {profile.projects.map((project, index) => (
           <ProjectCard key={project.name} project={project} featured={index === 0} />

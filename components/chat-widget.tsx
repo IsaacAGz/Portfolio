@@ -4,7 +4,8 @@ import { useChat } from "@ai-sdk/react";
 import { ChatCircle, X } from "@phosphor-icons/react";
 import { DefaultChatTransport } from "ai";
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useChatUI } from "@/components/chat-state";
 
 const starters = [
   "What's your background?",
@@ -21,11 +22,69 @@ function messageText(parts: { type: string; text?: string }[]) {
     .join("");
 }
 
+export const CHAT_PANEL_ID = "chat-panel";
+
+/* Agent button for the menu bar, with a speech bubble that introduces it. */
+export function ChatLauncher() {
+  const { open, setOpen, hint, setHint } = useChatUI();
+
+  return (
+    <div className="relative">
+        <AnimatePresence>
+          {hint && !open ? (
+            <motion.div
+              key="hint"
+              role="status"
+              initial={{ opacity: 0, y: 10, scale: 0.85 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 6, scale: 0.9 }}
+              transition={{ type: "spring", stiffness: 420, damping: 24 }}
+              style={{ transformOrigin: "top right" }}
+              className="absolute right-0 top-full z-40 mt-4 flex w-60 items-start gap-2 rounded-2xl rounded-tr-sm bg-foreground py-3 pr-2 pl-4 text-sm text-background shadow-[0_18px_40px_-14px_rgb(15_14_13/0.5)]"
+            >
+              <button
+                type="button"
+                onClick={() => setOpen(true)}
+                className="text-left leading-snug"
+              >
+                Hi, I&apos;m the agent. Ask me anything about my work and experience.
+              </button>
+              <button
+                type="button"
+                onClick={() => setHint(false)}
+                className="-mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full text-background/70 hover:bg-background/10 hover:text-background"
+                aria-label="Dismiss"
+              >
+                <X size={12} weight="bold" aria-hidden="true" />
+              </button>
+            </motion.div>
+          ) : null}
+        </AnimatePresence>
+        <button
+          type="button"
+          className="relative inline-flex size-11 items-center justify-center rounded-full bg-accent text-background shadow-[inset_0_1px_0_rgb(255_255_255/0.35)] motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.32,0.72,0,1)] motion-safe:active:scale-[0.98]"
+          aria-expanded={open}
+          aria-label={open ? "Close chat" : "Open chat"}
+          aria-controls={CHAT_PANEL_ID}
+          onClick={() => setOpen((current) => !current)}
+        >
+          {hint && !open ? (
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 -z-10 animate-ping rounded-full bg-accent/40"
+            />
+          ) : null}
+          <ChatCircle size={18} weight="light" aria-hidden="true" />
+        </button>
+    </div>
+  );
+}
+
 export function ChatWidget() {
-  const panelId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
-  const [open, setOpen] = useState(false);
+  const { open, setOpen } = useChatUI();
+  const panelId = CHAT_PANEL_ID;
   const [input, setInput] = useState("");
   const [transport] = useState(
     () => new DefaultChatTransport({ api: "/api/chat" }),
@@ -89,7 +148,7 @@ export function ChatWidget() {
       document.body.style.overflow = previousOverflow;
       previouslyFocused?.focus();
     };
-  }, [open]);
+  }, [open, setOpen]);
 
   const ask = (text: string) => {
     const trimmed = text.trim().slice(0, maxCharacters);
@@ -103,16 +162,6 @@ export function ChatWidget() {
 
   return (
     <>
-      <button
-        type="button"
-        className="fixed right-4 bottom-4 z-30 inline-flex size-14 items-center justify-center rounded-full bg-foreground text-background shadow-[inset_0_1px_0_rgb(255_255_255/0.35)] motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.32,0.72,0,1)] motion-safe:active:scale-[0.98] md:right-6 md:bottom-6"
-        aria-expanded={open}
-        aria-controls={panelId}
-        onClick={() => setOpen((current) => !current)}
-      >
-        <ChatCircle size={22} weight="light" aria-hidden="true" />
-        <span className="sr-only">{open ? "Close chat" : "Open chat"}</span>
-      </button>
       <AnimatePresence>
         {open ? (
           <motion.div
@@ -121,17 +170,17 @@ export function ChatWidget() {
             role="dialog"
             aria-modal="true"
             aria-label="Chat"
-            className="fixed inset-0 z-30 flex flex-col bg-background md:inset-auto md:right-6 md:bottom-24 md:h-[min(36rem,calc(100dvh-8rem))] md:w-[380px] md:rounded-[2rem] md:border md:border-white/10"
+            className="fixed inset-0 z-30 flex flex-col bg-background md:inset-auto md:right-6 md:top-24 md:h-[min(36rem,calc(100dvh-8rem))] md:w-[380px] md:rounded-[2rem] md:border md:border-foreground/10"
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 16 }}
             transition={{ type: "spring", stiffness: 420, damping: 34 }}
           >
-            <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
+            <div className="flex items-center justify-between border-b border-foreground/10 px-5 py-4">
               <p className="text-sm font-medium text-foreground">Ask about the work</p>
               <button
                 type="button"
-                className="inline-flex size-9 items-center justify-center rounded-full text-muted hover:bg-white/5 hover:text-foreground"
+                className="inline-flex size-9 items-center justify-center rounded-full text-muted hover:bg-foreground/5 hover:text-foreground"
                 onClick={() => setOpen(false)}
               >
                 <X size={16} weight="light" aria-hidden="true" />
@@ -145,7 +194,7 @@ export function ChatWidget() {
                     <button
                       key={starter}
                       type="button"
-                      className="rounded-full border border-white/15 px-4 py-2 text-left text-sm text-foreground hover:bg-white/5"
+                      className="rounded-full border border-foreground/15 px-4 py-2 text-left text-sm text-foreground hover:bg-foreground/5"
                       onClick={() => ask(starter)}
                       disabled={busy}
                     >
@@ -159,7 +208,7 @@ export function ChatWidget() {
                     key={message.id}
                     className={
                       message.role === "user"
-                        ? "ml-8 rounded-2xl bg-white/10 px-4 py-3 text-sm leading-relaxed text-foreground"
+                        ? "ml-8 rounded-2xl bg-foreground/10 px-4 py-3 text-sm leading-relaxed text-foreground"
                         : "mr-8 text-sm leading-relaxed text-muted"
                     }
                   >
@@ -175,7 +224,7 @@ export function ChatWidget() {
               ) : null}
             </div>
             <form
-              className="border-t border-white/10 p-4"
+              className="border-t border-foreground/10 p-4"
               onSubmit={(event) => {
                 event.preventDefault();
                 ask(input);
@@ -200,7 +249,7 @@ export function ChatWidget() {
                       ask(input);
                     }
                   }}
-                  className="min-h-12 flex-1 resize-none rounded-2xl border border-white/10 bg-transparent px-4 py-3 text-sm text-foreground outline-none placeholder:text-muted"
+                  className="min-h-12 flex-1 resize-none rounded-2xl border border-foreground/10 bg-transparent px-4 py-3 text-sm text-foreground outline-none placeholder:text-muted"
                 />
                 <button
                   type="submit"

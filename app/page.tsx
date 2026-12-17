@@ -9,8 +9,7 @@ export default function Home() {
   return (
     <>
       <HeroSection />
-      <div className="page-sheet relative z-10 bg-background">
-        <div aria-hidden="true" className="page-sheet-grid pointer-events-none absolute inset-0" />
+      <div className="page-sheet relative z-10">
         <AboutSection />
         <SkillsSection />
         <ExperienceSection />

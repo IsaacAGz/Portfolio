@@ -3,7 +3,7 @@ import { profile } from "@/content/profile";
 
 export function ExperienceSection() {
   return (
-    <SectionFrame id="experience" title="Experience">
+    <SectionFrame id="experience" title="Experience" bandSpace>
       <ol className="flex flex-col gap-16">
         {profile.experience.map((job) => (
           <li
@@ -12,7 +12,7 @@ export function ExperienceSection() {
           >
             <p className="font-mono text-sm text-muted">{job.dates}</p>
             <div>
-              <h3 className="text-xl font-medium tracking-tight text-foreground md:text-2xl">
+              <h3 className="font-display text-3xl tracking-tight text-foreground md:text-4xl">
                 {job.role}
               </h3>
               <p className="mt-1 text-base text-muted">{job.org}</p>

@@ -70,7 +70,7 @@ export const profile = {
         "A Spanish site for a Tijuana meal-prep kitchen. The order form writes a complete WhatsApp message, and payment happens later by transfer.",
       stack: ["Next.js", "TypeScript", "MapLibre", "Cloudflare"],
       image: "/work/power-meals.jpg",
-      liveUrl: "https://power-meals.isaac-angulogomez.workers.dev/",
+      liveUrl: "https://staging.powermealstj.com",
     },
     {
       name: "Roadtrip Planner",
