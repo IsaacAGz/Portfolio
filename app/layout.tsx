@@ -10,6 +10,7 @@ import { MotionProvider } from "@/components/motion-provider";
 import { ScrollProgress } from "@/components/scroll-progress";
 import { SiteHeader } from "@/components/site-header";
 import { profile } from "@/content/profile";
+import { site } from "@/content/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -28,9 +29,25 @@ const displaySans = Bricolage_Grotesque({
   weight: ["400", "500", "600", "700", "800"],
 });
 
+/* The share image and icons are files next to this one: opengraph-image.jpg, twitter-image.jpg, icon.png, apple-icon.png. */
 export const metadata: Metadata = {
-  title: `${profile.name} — ${profile.role}`,
-  description: profile.pitch,
+  metadataBase: new URL(site.url),
+  title: site.title,
+  description: site.description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "profile",
+    url: "/",
+    siteName: profile.name,
+    title: site.title,
+    description: site.description,
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: site.title,
+    description: site.description,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
