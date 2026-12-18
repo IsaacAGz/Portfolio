@@ -51,6 +51,8 @@ export const profile = {
       name: "Card Scanner",
       summary:
         "A service that finds Magic: The Gathering cards in photos and video, names them against official art, and exports straightened crops.",
+      imageAlt:
+        "Card Scanner app: a binder page of nine Magic cards, each outlined and labeled green when identified or orange when unmatched, next to the image upload panel.",
       stack: ["Python", "FastAPI", "YOLO", "OpenCV"],
       image: "/work/card-scanner.jpg",
       repoUrl: "https://github.com/IsaacAGz/Card-Scanner",
@@ -59,6 +61,8 @@ export const profile = {
       name: "Casa Toro",
       summary:
         "A bilingual site for a cabin in Valle de Guadalupe, between Tecate and Ensenada. I designed and built it in Astro, and stay inquiries open WhatsApp.",
+      imageAlt:
+        "Casa Toro home page: the site title over a sunset photo of a dark cabin and a hammock in Valle de Guadalupe.",
       stack: ["Astro", "Vue", "Tailwind CSS"],
       image: "/work/casa-toro.jpg",
       liveUrl: "https://casa-toro-eight.vercel.app/en/",
@@ -68,6 +72,8 @@ export const profile = {
       name: "Power Meals",
       summary:
         "A Spanish site for a Tijuana meal-prep kitchen. The order form writes a complete WhatsApp message, and payment happens later by transfer.",
+      imageAlt:
+        "Power Meals home page in Spanish, with the headline \"Comida real. Energía real. Resultados reales.\" beside a bowl of grilled chicken, rice, avocado and pico de gallo.",
       stack: ["Next.js", "TypeScript", "MapLibre", "Cloudflare"],
       image: "/work/power-meals.jpg",
       liveUrl: "https://staging.powermealstj.com",
@@ -76,6 +82,8 @@ export const profile = {
       name: "Roadtrip Planner",
       summary:
         "A planner that drafts a day-by-day driving itinerary, then checks every drive against real routing data. Impossible trips are rejected before the model runs.",
+      imageAlt:
+        "Roadtrip Planner home page: the headline \"The long way, on purpose\" over a road through a redwood forest.",
       stack: ["Python", "FastAPI", "React", "Leaflet"],
       image: "/work/roadtrip-planner.png",
       repoUrl: "https://github.com/IsaacAGz/Roadtrip-Planner",
