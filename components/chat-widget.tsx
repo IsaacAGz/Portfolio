@@ -195,6 +195,8 @@ export function ChatWidget() {
     clearError();
     sendMessage({ text: trimmed });
     setInput("");
+    /* Keep keyboard and screen-reader users in the chat (a starter button disappears once clicked). */
+    inputRef.current?.focus();
   };
 
   return (
@@ -285,7 +287,6 @@ export function ChatWidget() {
                   maxLength={maxCharacters}
                   rows={2}
                   placeholder="Ask about the work"
-                  disabled={busy}
                   onChange={(event) => setInput(event.target.value)}
                   onKeyDown={(event) => {
                     if (event.key === "Enter" && !event.shiftKey) {
