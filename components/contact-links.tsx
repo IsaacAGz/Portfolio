@@ -14,7 +14,6 @@ function OutlineLink({ href, label }: { href: string; label: string }) {
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        data-cursor
         className={`group inline-flex items-center gap-3 rounded-full border border-foreground/15 py-1.5 pr-1.5 pl-5 text-sm font-medium text-foreground hover:border-accent hover:text-accent ${press}`}
       >
         {label}
@@ -40,7 +39,6 @@ export function ContactLinks({
       <Magnetic strength={0.35}>
         <a
           href={`mailto:${email}`}
-          data-cursor
           className={`group inline-flex items-center gap-3 rounded-full bg-accent py-1.5 pr-1.5 pl-5 text-sm font-medium text-background hover:brightness-110 ${press}`}
         >
           Email

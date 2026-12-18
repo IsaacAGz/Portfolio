@@ -102,7 +102,6 @@ export function SiteHeader() {
                     href={`#${section.id}`}
                     aria-current={active ? "true" : undefined}
                     onClick={() => goTo(section.id)}
-                    data-cursor
                     className={`relative inline-flex h-9 items-center rounded-full px-3 text-sm transition-colors duration-500 ${
                       active ? "text-background" : "text-background/65 hover:text-background"
                     }`}
