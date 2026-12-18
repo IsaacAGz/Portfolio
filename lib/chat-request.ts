@@ -22,6 +22,13 @@ export function prepareChatMessages(
     return { error: "Send a message." };
   }
 
+  const newest = input.at(-1) as Partial<UIMessage> | null | undefined;
+  if (!newest || typeof newest !== "object" || newest.role !== "user" || !textOf(newest as UIMessage)) {
+    return { error: "Send a message." };
+  }
+
+  /* Only the visitor's own turns are kept. The server stores no chat history, so it cannot tell its real earlier
+     replies from ones a visitor makes up; dropping assistant turns keeps made-up "answers" away from the model. */
   const messages: UIMessage[] = [];
 
   for (const item of input.slice(-maxMessages)) {
@@ -30,7 +37,7 @@ export function prepareChatMessages(
     }
 
     const message = item as UIMessage;
-    if (message.role !== "user" && message.role !== "assistant") {
+    if (message.role !== "user") {
       continue;
     }
 
@@ -46,8 +53,7 @@ export function prepareChatMessages(
     });
   }
 
-  const latest = messages.at(-1);
-  if (!latest || latest.role !== "user") {
+  if (messages.length === 0) {
     return { error: "Send a message." };
   }
 
