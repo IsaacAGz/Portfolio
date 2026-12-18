@@ -17,7 +17,7 @@ export function HeroStage({ name }: { name: string }) {
             className="hero-portrait relative h-[min(88dvh,940px)] w-[min(92vw,760px)]"
           >
             <Image
-              src="/images/portrait.png"
+              src="/images/portrait.webp"
               alt=""
               fill
               priority

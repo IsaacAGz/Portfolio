@@ -1,12 +1,11 @@
 "use client";
 
-import { animate, motion, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
-import { useEffect } from "react";
+import { motion, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
 
-/* The portrait comes in out of focus, follows the pointer with a slight tilt,
-   and dissolves as the visitor scrolls past the hero. It stays in place, so the name behind it stays locked to it. */
+/* The portrait is visible from the first paint (it is the largest element on the page, so it must not fade in),
+   follows the pointer with a slight tilt, and dissolves as the visitor scrolls past the hero.
+   It stays in place, so the name behind it stays locked to it. */
 export function HeroPortrait({ children }: { children: React.ReactNode }) {
-  const intro = useMotionValue(0);
   const { scrollY } = useScroll();
   const scrolled = useTransform(scrollY, [0, 480], [0, 1]);
 
@@ -17,18 +16,13 @@ export function HeroPortrait({ children }: { children: React.ReactNode }) {
   const rotateY = useTransform(sx, [0, 1], [-4, 4]);
   const rotateX = useTransform(sy, [0, 1], [3, -3]);
 
-  useEffect(() => {
-    const controls = animate(intro, 1, { duration: 1.6, ease: [0.16, 1, 0.3, 1] });
-    return () => controls.stop();
-  }, [intro]);
-
-  const opacity = useTransform([intro, scrolled], ([i, s]) => (i as number) * (1 - (s as number)));
-  const filter = useTransform(
-    [intro, scrolled],
-    ([i, s]) => `blur(${(1 - (i as number)) * 14 + (s as number) * 12}px)`,
-  );
+  const opacity = useTransform(scrolled, (s) => 1 - s);
+  const filter = useTransform(scrolled, (s) => `blur(${s * 12}px)`);
 
   const onMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== "mouse") {
+      return;
+    }
     const rect = event.currentTarget.getBoundingClientRect();
     px.set((event.clientX - rect.left) / rect.width);
     py.set((event.clientY - rect.top) / rect.height);

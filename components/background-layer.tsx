@@ -1,16 +1,17 @@
 "use client";
 
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { FloatingShapes } from "@/components/floating-shapes";
+import { FloatingShapes, useShapePointer } from "@/components/floating-shapes";
+import type { MotionValue } from "motion/react";
 
 /* One screen of background: soft blobs, then floating objects on top. */
-function Panel() {
+function Panel({ mx, my }: { mx: MotionValue<number>; my: MotionValue<number> }) {
   return (
     <div className="relative h-screen w-full overflow-hidden">
       <div className="flow-blob flow-blob-a" />
       <div className="flow-blob flow-blob-b" />
       <div className="flow-blob flow-blob-c" />
-      <FloatingShapes />
+      <FloatingShapes mx={mx} my={my} />
     </div>
   );
 }
@@ -19,6 +20,7 @@ function Panel() {
    Two identical panels are stacked and the offset wraps, so it never runs out. */
 export function BackgroundLayer() {
   const reduce = useReducedMotion();
+  const { mx, my } = useShapePointer();
   const { scrollY } = useScroll();
   const y = useTransform(scrollY, (value) => {
     if (reduce || typeof window === "undefined") {
@@ -30,8 +32,8 @@ export function BackgroundLayer() {
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[-10] overflow-hidden">
       <motion.div className="absolute inset-x-0 top-0 h-[200vh]" style={{ y }}>
-        <Panel />
-        <Panel />
+        <Panel mx={mx} my={my} />
+        <Panel mx={mx} my={my} />
       </motion.div>
     </div>
   );
