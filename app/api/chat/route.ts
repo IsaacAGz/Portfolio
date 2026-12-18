@@ -6,11 +6,19 @@ import {
   toUIMessageStream,
 } from "ai";
 import { buildChatInstructions } from "@/lib/chat-prompt";
+import { allowChatRequest } from "@/lib/chat-rate-limit";
 import { prepareChatMessages } from "@/lib/chat-request";
 
 export const maxDuration = 30;
 
 export async function POST(request: Request) {
+  if (!(await allowChatRequest(request))) {
+    return Response.json(
+      { error: "Too many messages. Please wait a minute and try again." },
+      { status: 429 },
+    );
+  }
+
   let body: unknown;
 
   try {
