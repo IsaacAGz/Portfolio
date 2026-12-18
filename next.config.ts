@@ -19,8 +19,10 @@ const contentSecurityPolicy = [
   "frame-ancestors 'none'",
 ].join("; ");
 
-/* No Strict-Transport-Security yet: add it only after "Always Use HTTPS" is on in Cloudflare (Isaac). */
+/* HSTS: Always Use HTTPS is on in Cloudflare (2026-12-17). Start with one day, no includeSubDomains, no preload, so a
+   mistake fades within a day; raise max-age to 31536000 (one year) once it has run cleanly for a week. */
 const securityHeaders = [
+  { key: "Strict-Transport-Security", value: "max-age=86400" },
   { key: "Content-Security-Policy", value: contentSecurityPolicy },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },
