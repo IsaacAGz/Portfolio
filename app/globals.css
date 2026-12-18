@@ -10,6 +10,8 @@
   --foreground: #0f0e0d;
   --muted: #5f5a54;
   --accent: #c2613f;
+  /* Slightly darker accent for small light text on it (active nav item): 5.0:1 against the background. */
+  --accent-strong: #ad5230;
   --accent-soft: #f1c7b3;
   --line: rgb(15 14 13 / 0.1);
   --nav: rgb(251 250 247 / 0.78);
@@ -21,6 +23,7 @@
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-display: var(--font-display-sans);

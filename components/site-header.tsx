@@ -94,7 +94,7 @@ export function SiteHeader() {
                   {active ? (
                     <motion.span
                       layoutId="nav-pill"
-                      className="absolute inset-0 rounded-full bg-accent"
+                      className="absolute inset-0 rounded-full bg-accent-strong"
                       transition={{ type: "spring", stiffness: 420, damping: 32 }}
                     />
                   ) : null}
@@ -149,7 +149,7 @@ export function SiteHeader() {
                       aria-current={active ? "true" : undefined}
                       onClick={() => goTo(section.id)}
                       className={`flex h-11 items-center rounded-2xl px-4 text-sm ${
-                        active ? "bg-accent text-background" : "text-background/70 hover:bg-background/10 hover:text-background"
+                        active ? "bg-accent-strong text-background" : "text-background/70 hover:bg-background/10 hover:text-background"
                       }`}
                     >
                       {section.label}
