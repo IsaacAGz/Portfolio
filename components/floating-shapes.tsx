@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from "motion/react";
 import { useEffect } from "react";
 
 type Shape = {
@@ -22,7 +22,7 @@ const shapes: Shape[] = [
   { className: "shape-sphere", style: { top: "46%", right: "4%", width: "clamp(2.5rem, 4vw, 4rem)", aspectRatio: "1" }, depth: 64 },
 ];
 
-function ShapeLayer({ shape, mx, my }: { shape: Shape; mx: ReturnType<typeof useSpring>; my: ReturnType<typeof useSpring> }) {
+function ShapeLayer({ shape, mx, my }: { shape: Shape; mx: MotionValue<number>; my: MotionValue<number> }) {
   const x = useTransform(mx, (v) => v * shape.depth);
   const y = useTransform(my, (v) => v * shape.depth);
 
@@ -35,7 +35,9 @@ function ShapeLayer({ shape, mx, my }: { shape: Shape; mx: ReturnType<typeof use
   );
 }
 
-export function FloatingShapes() {
+/* Pointer position for the shapes, shared by every panel so there is one listener and one pair of springs.
+   Mouse only: on touch screens a drag is a scroll, so the shapes stay still. */
+export function useShapePointer() {
   const reduce = useReducedMotion();
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
@@ -43,10 +45,13 @@ export function FloatingShapes() {
   const my = useSpring(rawY, { stiffness: 60, damping: 20 });
 
   useEffect(() => {
-    if (reduce) {
+    if (reduce || !window.matchMedia("(pointer: fine)").matches) {
       return;
     }
     const move = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") {
+        return;
+      }
       rawX.set(event.clientX / window.innerWidth - 0.5);
       rawY.set(event.clientY / window.innerHeight - 0.5);
     };
@@ -54,6 +59,10 @@ export function FloatingShapes() {
     return () => window.removeEventListener("pointermove", move);
   }, [reduce, rawX, rawY]);
 
+  return { mx, my };
+}
+
+export function FloatingShapes({ mx, my }: { mx: MotionValue<number>; my: MotionValue<number> }) {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
       {shapes.map((shape, index) => (
