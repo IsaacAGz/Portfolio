@@ -15,38 +15,43 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const menuId = useId();
 
+  /* The current section is the last one whose top has passed a line 40% down the screen. (The hero is sticky, so
+     "most visible" always picked it and the pill vanished.) Runs on scroll and resize, at most once per frame. */
   useEffect(() => {
-    const nodes = sections
-      .map((section) => document.getElementById(section.id))
-      .filter((node): node is HTMLElement => node !== null);
+    let frame = 0;
 
-    const ratios = new Map<string, number>();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          ratios.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
+    const update = () => {
+      frame = 0;
+      const line = window.innerHeight * 0.4;
+      let nextId: SectionId = "hero";
+      for (const section of navSections) {
+        const node = document.getElementById(section.id);
+        if (node && node.getBoundingClientRect().top <= line) {
+          nextId = section.id;
         }
+      }
+      /* The last section is short: at the bottom of the page it is current even if its top never reaches the line. */
+      const root = document.documentElement;
+      if (window.scrollY + window.innerHeight >= root.scrollHeight - 2) {
+        nextId = navSections[navSections.length - 1].id;
+      }
+      setActiveId((current) => (current === nextId ? current : nextId));
+    };
 
-        let nextId: SectionId = "hero";
-        let best = -1;
-        for (const section of sections) {
-          const ratio = ratios.get(section.id) ?? 0;
-          if (ratio > best) {
-            best = ratio;
-            nextId = section.id;
-          }
-        }
+    const schedule = () => {
+      if (!frame) {
+        frame = requestAnimationFrame(update);
+      }
+    };
 
-        setActiveId((current) => (current === nextId ? current : nextId));
-      },
-      { threshold: [0.15, 0.35, 0.6, 0.85] },
-    );
-
-    for (const node of nodes) {
-      observer.observe(node);
-    }
-
-    return () => observer.disconnect();
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
   useEffect(() => {
