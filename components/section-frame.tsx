@@ -10,7 +10,7 @@ export function SectionFrame({
   children,
 }: {
   id: string;
-  /* Used as the section's accessible name. Not shown on the page. */
+  /* The section's heading for screen readers and search engines. Not shown on the page (the big band shows it). */
   title: string;
   tone?: "light" | "ink";
   marquee?: string;
@@ -25,9 +25,12 @@ export function SectionFrame({
   return (
     <section
       id={id}
-      aria-label={title}
+      aria-labelledby={`${id}-title`}
       className={`relative overflow-clip scroll-mt-28 px-4 md:px-6 ${spacing} ${tone === "ink" ? "ink" : ""}`}
     >
+      <h2 id={`${id}-title`} className="sr-only">
+        {title}
+      </h2>
       <div className="relative z-10">
         {marquee ? <StripeMarquee text={marquee} spacing="mb-4" /> : null}
         <Reveal>
