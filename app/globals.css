@@ -49,16 +49,6 @@ body {
   color: var(--foreground);
 }
 
-/* Fixed, flowing background: soft blobs that drift slowly. Sits under everything. */
-.flow-bg {
-  position: fixed;
-  inset: 0;
-  z-index: -10;
-  overflow: hidden;
-  pointer-events: none;
-  background: var(--background);
-}
-
 .flow-blob {
   position: absolute;
   border-radius: 46% 54% 38% 62% / 55% 42% 58% 45%;
@@ -189,20 +179,6 @@ body {
   color: var(--foreground);
 }
 
-@keyframes hero-name-slide {
-  from {
-    transform: translateX(-50%);
-  }
-
-  to {
-    transform: translateX(0%);
-  }
-}
-
-.hero-name-track {
-  animation: hero-name-slide 64s linear infinite;
-}
-
 /* Scrolling word band: two identical halves, so a -50% shift loops seamlessly. */
 @keyframes marquee-slide {
   from {
@@ -233,8 +209,7 @@ body {
   .flow-blob,
   .shape-blob,
   .shape-float,
-  .marquee-track,
-  .hero-name-track {
+  .marquee-track {
     animation: none;
   }
 
@@ -242,39 +217,5 @@ body {
     height: auto;
     min-height: 100dvh;
     overflow: visible;
-  }
-
-  .hero-name-frame {
-    position: relative !important;
-    top: auto !important;
-    left: auto !important;
-    width: auto;
-    margin-top: 1.5rem;
-    overflow: visible;
-  }
-
-  .hero-name-track {
-    animation: none;
-    transform: none !important;
-  }
-
-  .hero-name-copy,
-  .hero-name-extra,
-  .hero-name-mark {
-    display: none;
-  }
-
-  .hero-name {
-    display: block;
-    max-width: 10ch;
-    white-space: normal !important;
-    font-size: clamp(3.25rem, 14vw, 6rem) !important;
-  }
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .site-nav {
-    background: var(--background);
-    backdrop-filter: none;
   }
 }
