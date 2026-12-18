@@ -28,7 +28,7 @@ export function ProjectShell({ children }: { children: React.ReactNode }) {
 
   return (
     <motion.article
-      className="rounded-[2rem] border border-foreground/10 bg-foreground/[0.03] p-1.5 transition-[border-color,box-shadow] duration-500 motion-safe:hover:border-accent/50 motion-safe:hover:shadow-[0_24px_60px_rgb(255_90_31/0.18)]"
+      className="rounded-[2rem] border border-foreground/10 bg-foreground/[0.03] p-1.5 transition-[border-color,box-shadow] duration-500 motion-safe:hover:border-accent/50 motion-safe:hover:shadow-[0_24px_60px_rgb(194_97_63/0.18)]"
       style={reduce ? undefined : { rotateX, rotateY, transformPerspective: 1000 }}
       whileHover={reduce ? undefined : { y: -8 }}
       transition={{ type: "spring", stiffness: 420, damping: 30 }}
