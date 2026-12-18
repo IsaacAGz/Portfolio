@@ -12,7 +12,6 @@
   --accent: #c2613f;
   --accent-soft: #f1c7b3;
   --line: rgb(15 14 13 / 0.1);
-  --nav: rgb(251 250 247 / 0.78);
   color-scheme: light;
 }
 
@@ -144,12 +143,6 @@ body {
   50% {
     transform: translate3d(0, -22px, 0) rotate(8deg);
   }
-}
-
-/* Frosted nav. */
-.site-nav {
-  background: var(--nav);
-  backdrop-filter: blur(20px) saturate(1.2);
 }
 
 :focus-visible {
