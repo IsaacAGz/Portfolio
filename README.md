@@ -9,7 +9,7 @@ The chat ("Ask about the work") uses the AI SDK with OpenAI and is rate limited 
 - `content/profile.ts`: all page content (about, skills, experience, projects, links). The chat reads it too.
 - `app/`: layout, page, chat API route (`app/api/chat/route.ts`).
 - `components/`: sections and effects. `lib/`: chat prompt, message checks, rate limit (with unit tests).
-- `public/`: images and other static files.
+- `public/`: images (`public/_headers` sets their cache headers on Cloudflare).
 - `wrangler.jsonc`, `open-next.config.ts`: Worker settings, including the chat rate limit (`ratelimits`).
 
 ## Run it locally
@@ -37,5 +37,6 @@ Pull requests run lint, tests and build on GitHub Actions (`.github/workflows/ci
 
 ## Deploy
 
-`npm run deploy` (needs a Cloudflare login): builds the Worker with OpenNext and deploys it.
+`npm run deploy` (needs a Cloudflare login). Use this script rather than plain `wrangler deploy`:
+it also copies the prerendered page cache into the Worker's assets.
 The `OPENAI_API_KEY` secret is set on the Worker in Cloudflare.
