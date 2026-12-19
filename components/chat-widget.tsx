@@ -86,12 +86,6 @@ export function ChatLauncher({ menuOpen = false }: { menuOpen?: boolean }) {
           aria-controls={CHAT_PANEL_ID}
           onClick={() => setOpen((current) => !current)}
         >
-          {hint && !open ? (
-            <span
-              aria-hidden="true"
-              className="absolute inset-0 -z-10 animate-ping rounded-full bg-accent/40"
-            />
-          ) : null}
           <ChatCircle size={18} weight="light" aria-hidden="true" />
         </button>
     </div>

@@ -3,7 +3,7 @@ import { profile } from "@/content/profile";
 
 export function ExperienceSection() {
   return (
-    <SectionFrame id="experience" title="Experience" bandSpace>
+    <SectionFrame id="experience" title="Experience" bandSpace="word">
       <ol className="flex flex-col gap-16">
         {profile.experience.map((job) => (
           <li

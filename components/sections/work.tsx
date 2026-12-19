@@ -1,5 +1,5 @@
 import { ArrowUpRight } from "@phosphor-icons/react/ssr";
-import { ParallaxImage } from "@/components/parallax";
+import Image from "next/image";
 import { ProjectShell } from "@/components/project-shell";
 import { SectionFrame } from "@/components/section-frame";
 import { profile } from "@/content/profile";
@@ -45,7 +45,7 @@ function ProjectFrame({ image, alt }: { image?: string; alt: string }) {
       aria-hidden={image ? undefined : true}
     >
       {image ? (
-        <ParallaxImage src={image} alt={alt} sizes="(min-width: 768px) 22rem, 100vw" />
+        <Image src={image} alt={alt} fill sizes="(min-width: 768px) 22rem, 100vw" className="object-cover object-top" />
       ) : null}
     </div>
   );
@@ -123,7 +123,7 @@ function ProjectCard({
 
 export function WorkSection() {
   return (
-    <SectionFrame id="work" title="Work" marquee="Work">
+    <SectionFrame id="work" title="Work" band="Work">
       <div className="flex flex-col gap-4">
         {profile.projects.map((project, index) => (
           <ProjectCard key={project.name} project={project} featured={index === 0} />
