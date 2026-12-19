@@ -14,9 +14,10 @@
   --accent-strong: #ad5230;
   --accent-soft: #f1c7b3;
   --line: rgb(15 14 13 / 0.1);
-  /* Sizes of the big name and the big section words; sections that sit under them leave this much room. */
-  --big-name-size: min(11rem, calc((100vw - 3rem) / 9.4));
-  --big-word-size: min(11rem, calc((100vw - 3rem) / 5.3)); /* "Experience", the longest word, is about 5.1em wide. */
+  /* Sizes of the big name and the big section words (a quarter below the largest that fits, Isaac 2026-12-19);
+     sections that sit under them leave this much room. */
+  --big-name-size: min(8.25rem, calc((100vw - 3rem) / 9.4 * 0.75));
+  --big-word-size: min(8.25rem, calc((100vw - 3rem) / 5.3 * 0.75)); /* "Experience", the longest word, is about 5.1em wide. */
   color-scheme: light;
 }
 

@@ -87,7 +87,7 @@ export function SiteHeader() {
           <a
             href="#hero"
             onClick={() => goTo("hero")}
-            className="shrink-0 rounded-full px-3 font-display text-xl font-bold tracking-tight text-background"
+            className="shrink-0 rounded-full px-3 font-display text-lg font-bold tracking-tight text-background min-[420px]:text-xl"
           >
             {profile.name}
           </a>
@@ -119,14 +119,16 @@ export function SiteHeader() {
           </ul>
           <div className="flex items-center gap-1">
             <ChatLauncher />
+            {/* Under 420px wide the bar has no room for the word: the button shows its icon only (the word stays for
+                screen readers), so the whole bar fits a 360px phone. */}
             <button
               type="button"
-              className="inline-flex h-9 items-center gap-2 rounded-full px-3 text-sm text-background md:hidden"
+              className="inline-flex size-11 items-center justify-center gap-2 rounded-full text-sm text-background min-[420px]:h-9 min-[420px]:w-auto min-[420px]:px-3 md:hidden"
               aria-expanded={open}
               aria-controls={menuId}
               onClick={() => setOpen((current) => !current)}
             >
-              {open ? "Close" : "Sections"}
+              <span className="sr-only min-[420px]:not-sr-only">{open ? "Close" : "Sections"}</span>
               {open ? (
                 <X size={16} weight="light" aria-hidden="true" />
               ) : (
