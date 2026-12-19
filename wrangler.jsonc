@@ -14,6 +14,10 @@
       }
     }
   ],
+  // Cloudflare Images, used by OpenNext to resize /_next/image requests (needs no zone setting; see Audit.md).
+  "images": {
+    "binding": "IMAGES"
+  },
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
