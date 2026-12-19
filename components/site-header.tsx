@@ -118,7 +118,7 @@ export function SiteHeader() {
             })}
           </ul>
           <div className="flex items-center gap-1">
-            <ChatLauncher />
+            <ChatLauncher menuOpen={open} />
             <button
               type="button"
               className="inline-flex h-9 items-center gap-2 rounded-full px-3 text-sm text-background md:hidden"
