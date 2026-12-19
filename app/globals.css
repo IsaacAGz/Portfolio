@@ -106,6 +106,12 @@ body {
     scroll-behavior: auto;
   }
 
+  /* Sections are visible from the first paint: overrides the fade-in's inline start styles (see reveal.tsx). */
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
   .hero-stage {
     height: auto;
     min-height: 100dvh;
