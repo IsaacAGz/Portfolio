@@ -9,14 +9,16 @@ import { buildChatInstructions } from "@/lib/chat-prompt";
 import { allowChatRequest } from "@/lib/chat-rate-limit";
 import { prepareChatMessages } from "@/lib/chat-request";
 
-export const maxDuration = 30;
-
 export async function POST(request: Request) {
-  if (!(await allowChatRequest(request))) {
+  const allowance = await allowChatRequest(request);
+  if (allowance === "limited") {
     return Response.json(
       { error: "Too many messages. Please wait a minute and try again." },
       { status: 429 },
     );
+  }
+  if (allowance === "unavailable") {
+    return Response.json({ error: "Chat is not available right now." }, { status: 503 });
   }
 
   let body: unknown;

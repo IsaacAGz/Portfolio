@@ -14,7 +14,6 @@
   --accent-strong: #ad5230;
   --accent-soft: #f1c7b3;
   --line: rgb(15 14 13 / 0.1);
-  --nav: rgb(251 250 247 / 0.78);
   color-scheme: light;
 }
 
@@ -50,16 +49,6 @@ body {
   --line: rgb(251 250 247 / 0.14);
   background: var(--background);
   color: var(--foreground);
-}
-
-/* Fixed, flowing background: soft blobs that drift slowly. Sits under everything. */
-.flow-bg {
-  position: fixed;
-  inset: 0;
-  z-index: -10;
-  overflow: hidden;
-  pointer-events: none;
-  background: var(--background);
 }
 
 .flow-blob {
@@ -159,12 +148,6 @@ body {
   }
 }
 
-/* Frosted nav. */
-.site-nav {
-  background: var(--nav);
-  backdrop-filter: blur(20px) saturate(1.2);
-}
-
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
@@ -172,20 +155,6 @@ body {
 
 .hero-stage {
   color: var(--foreground);
-}
-
-@keyframes hero-name-slide {
-  from {
-    transform: translateX(-50%);
-  }
-
-  to {
-    transform: translateX(0%);
-  }
-}
-
-.hero-name-track {
-  animation: hero-name-slide 64s linear infinite;
 }
 
 /* Scrolling word band: two identical halves, so a -50% shift loops seamlessly. */
@@ -218,8 +187,7 @@ body {
   .flow-blob,
   .shape-blob,
   .shape-float,
-  .marquee-track,
-  .hero-name-track {
+  .marquee-track {
     animation: none;
   }
 
@@ -227,39 +195,5 @@ body {
     height: auto;
     min-height: 100dvh;
     overflow: visible;
-  }
-
-  .hero-name-frame {
-    position: relative !important;
-    top: auto !important;
-    left: auto !important;
-    width: auto;
-    margin-top: 1.5rem;
-    overflow: visible;
-  }
-
-  .hero-name-track {
-    animation: none;
-    transform: none !important;
-  }
-
-  .hero-name-copy,
-  .hero-name-extra,
-  .hero-name-mark {
-    display: none;
-  }
-
-  .hero-name {
-    display: block;
-    max-width: 10ch;
-    white-space: normal !important;
-    font-size: clamp(3.25rem, 14vw, 6rem) !important;
-  }
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .site-nav {
-    background: var(--background);
-    backdrop-filter: none;
   }
 }
