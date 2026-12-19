@@ -41,14 +41,15 @@ function useWide() {
   );
 }
 
-/* Agent button for the menu bar, with a speech bubble that introduces it. */
-export function ChatLauncher() {
+/* Agent button for the menu bar, with a speech bubble that introduces it. The bubble steps aside (without being
+   dismissed) while the phone section menu is open, because it would sit on top of the first menu items. */
+export function ChatLauncher({ menuOpen = false }: { menuOpen?: boolean }) {
   const { open, setOpen, hint, setHint } = useChatUI();
 
   return (
     <div className="relative">
         <AnimatePresence>
-          {hint && !open ? (
+          {hint && !open && !menuOpen ? (
             <motion.div
               key="hint"
               role="status"
