@@ -118,7 +118,7 @@ export function SiteHeader() {
             })}
           </ul>
           <div className="flex items-center gap-1">
-            <ChatLauncher />
+            <ChatLauncher menuOpen={open} />
             {/* Under 420px wide the bar has no room for the word: the button shows its icon only (the word stays for
                 screen readers), so the whole bar fits a 360px phone. */}
             <button
