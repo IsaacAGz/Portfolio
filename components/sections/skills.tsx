@@ -3,7 +3,7 @@ import { profile } from "@/content/profile";
 
 export function SkillsSection() {
   return (
-    <SectionFrame id="skills" title="Skills" tone="ink" marquee="Skills">
+    <SectionFrame id="skills" title="Skills" tone="ink" band="Skills">
       <ul className="divide-y divide-foreground/10 border-y border-foreground/10">
         {profile.skillGroups.map((group) => (
           <li

@@ -1,6 +1,6 @@
 import { ContactLinks } from "@/components/contact-links";
 import { Reveal } from "@/components/reveal";
-import { StripeMarquee } from "@/components/stripe-marquee";
+import { BigWord } from "@/components/big-word";
 import { profile } from "@/content/profile";
 
 export function ContactSection() {
@@ -16,7 +16,7 @@ export function ContactSection() {
       <div className="relative z-10">
         <Reveal>
           <div className="mx-auto flex w-full max-w-6xl flex-col items-start gap-8">
-            <StripeMarquee text="Contact" />
+            <BigWord text="Contact" />
             <ContactLinks
               email={profile.email}
               linkedin={profile.linkedin}

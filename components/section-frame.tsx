@@ -1,26 +1,30 @@
 import { Reveal } from "@/components/reveal";
-import { StripeMarquee } from "@/components/stripe-marquee";
+import { BigWord } from "@/components/big-word";
 
 export function SectionFrame({
   id,
   title,
   tone = "light",
-  marquee,
-  bandSpace = false,
+  band,
+  bandSpace,
   children,
 }: {
   id: string;
-  /* The section's heading for screen readers and search engines. Not shown on the page (the big band shows it). */
+  /* The section's heading for screen readers and search engines. Not shown on the page (the big word shows it). */
   title: string;
   tone?: "light" | "ink";
-  marquee?: string;
-  /* Leaves room at the top for the scrolling name, which locks above this section. */
-  bandSpace?: boolean;
+  /* Large visible heading above the content. */
+  band?: string;
+  /* Leaves room at the top for the big name ("name") or a big word ("word"), which locks above this section. */
+  bandSpace?: "name" | "word";
   children: React.ReactNode;
 }) {
-  const spacing = bandSpace
-    ? "pb-24 md:pb-36 pt-[calc(clamp(4.5rem,13vw,11rem)+2.5rem)]"
-    : "py-24 md:py-36";
+  const spacing =
+    bandSpace === "name"
+      ? "pb-24 md:pb-36 pt-[calc(var(--big-name-size)+2.5rem)]"
+      : bandSpace === "word"
+        ? "pb-24 md:pb-36 pt-[calc(var(--big-word-size)+2.5rem)]"
+        : "py-24 md:py-36";
 
   return (
     <section
@@ -32,9 +36,9 @@ export function SectionFrame({
         {title}
       </h2>
       <div className="relative z-10">
-        {marquee ? <StripeMarquee text={marquee} spacing="mb-4" /> : null}
         <Reveal>
           <div className="mx-auto w-full max-w-6xl">
+            {band ? <BigWord text={band} className="mb-4" /> : null}
             <div className="mt-14">{children}</div>
           </div>
         </Reveal>

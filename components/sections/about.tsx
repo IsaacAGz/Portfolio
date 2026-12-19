@@ -3,7 +3,7 @@ import { profile } from "@/content/profile";
 
 export function AboutSection() {
   return (
-    <SectionFrame id="about" title="About" bandSpace>
+    <SectionFrame id="about" title="About" bandSpace="name">
       <div className="flex max-w-[65ch] flex-col gap-6">
         {profile.about.map((paragraph, index) =>
           index === 0 ? (
