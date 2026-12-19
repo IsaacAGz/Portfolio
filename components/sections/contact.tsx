@@ -7,9 +7,12 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      aria-label="Contact"
+      aria-labelledby="contact-title"
       className="ink relative overflow-clip scroll-mt-28 px-4 pt-12 pb-16 md:px-6 md:pt-16 md:pb-20"
     >
+      <h2 id="contact-title" className="sr-only">
+        Contact
+      </h2>
       <div className="relative z-10">
         <Reveal>
           <div className="mx-auto flex w-full max-w-6xl flex-col items-start gap-8">

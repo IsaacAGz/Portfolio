@@ -2,7 +2,7 @@
 
 /*
   Fluid white base with one bright orange accent. Dark "ink" bands flip the tokens for contrast.
-  Layers: body canvas < .flow-bg (fixed blobs, z -10) < shapes (z -5) < page content < scroll bar (z 40) < cursor (z 50).
+  Layers: body canvas < .flow-bg (fixed blobs, z -10) < shapes (z -5) < page content < scroll bar (z 40).
 */
 
 :root {
@@ -10,6 +10,8 @@
   --foreground: #0f0e0d;
   --muted: #5f5a54;
   --accent: #c2613f;
+  /* Slightly darker accent for small light text on it (active nav item): 5.0:1 against the background. */
+  --accent-strong: #ad5230;
   --accent-soft: #f1c7b3;
   --line: rgb(15 14 13 / 0.1);
   --nav: rgb(251 250 247 / 0.78);
@@ -21,6 +23,7 @@
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-display: var(--font-display-sans);
@@ -165,24 +168,6 @@ body {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-}
-
-/* Custom cursor: only drawn on fine pointers, and only when motion is allowed. */
-.cursor-dot,
-.cursor-ring {
-  display: none;
-}
-
-@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .cursor-dot,
-  .cursor-ring {
-    display: block;
-  }
-
-  html.has-custom-cursor,
-  html.has-custom-cursor * {
-    cursor: none !important;
-  }
 }
 
 .hero-stage {

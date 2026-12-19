@@ -38,14 +38,14 @@ function ProjectLinks({
   );
 }
 
-function ProjectFrame({ image, name }: { image?: string; name: string }) {
+function ProjectFrame({ image, alt }: { image?: string; alt: string }) {
   return (
     <div
       className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-foreground/10"
       aria-hidden={image ? undefined : true}
     >
       {image ? (
-        <ParallaxImage src={image} alt={name} sizes="(min-width: 768px) 22rem, 100vw" />
+        <ParallaxImage src={image} alt={alt} sizes="(min-width: 768px) 22rem, 100vw" />
       ) : null}
     </div>
   );
@@ -115,7 +115,7 @@ function ProjectCard({
             repoUrl={"repoUrl" in project ? project.repoUrl : undefined}
           />
         </div>
-        <ProjectFrame image={projectImage(project)} name={project.name} />
+        <ProjectFrame image={projectImage(project)} alt={project.imageAlt} />
       </div>
     </ProjectShell>
   );

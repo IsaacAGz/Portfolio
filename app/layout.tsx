@@ -4,7 +4,6 @@ import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
 import { BackgroundLayer } from "@/components/background-layer";
 import { ChatWidget } from "@/components/chat-widget";
 import { ChatUIProvider } from "@/components/chat-state";
-import { CustomCursor } from "@/components/custom-cursor";
 import { ExperienceName, HeroName } from "@/components/middle-name";
 import { MotionProvider } from "@/components/motion-provider";
 import { ScrollProgress } from "@/components/scroll-progress";
@@ -61,7 +60,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <MotionProvider>
           <ChatUIProvider>
             <ScrollProgress />
-            <CustomCursor />
             <SiteHeader />
             <HeroName />
             <ExperienceName />

@@ -4,7 +4,7 @@ import { useChat } from "@ai-sdk/react";
 import { ChatCircle, X } from "@phosphor-icons/react";
 import { DefaultChatTransport } from "ai";
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useChatUI } from "@/components/chat-state";
 
 const starters = [
@@ -23,6 +23,23 @@ function messageText(parts: { type: string; text?: string }[]) {
 }
 
 export const CHAT_PANEL_ID = "chat-panel";
+
+/* Wide screens show the chat as a side panel next to the page; narrow screens cover the page with it. */
+const wideQuery = "(min-width: 768px)";
+
+function subscribeWide(onChange: () => void) {
+  const media = window.matchMedia(wideQuery);
+  media.addEventListener("change", onChange);
+  return () => media.removeEventListener("change", onChange);
+}
+
+function useWide() {
+  return useSyncExternalStore(
+    subscribeWide,
+    () => window.matchMedia(wideQuery).matches,
+    () => false,
+  );
+}
 
 /* Agent button for the menu bar, with a speech bubble that introduces it. */
 export function ChatLauncher() {
@@ -93,6 +110,15 @@ export function ChatWidget() {
     transport,
   });
   const busy = status === "submitted" || status === "streaming";
+  const wide = useWide();
+
+  /* Read to screen readers once: "Writing…" while waiting, then the finished reply (not every streamed word). */
+  const lastReply = messages.findLast((message) => message.role === "assistant");
+  const announcement = busy
+    ? "Writing…"
+    : status === "ready" && lastReply
+      ? messageText(lastReply.parts)
+      : "";
 
   useEffect(() => {
     if (!open) {
@@ -110,7 +136,8 @@ export function ChatWidget() {
         return;
       }
 
-      if (event.key !== "Tab" || !panel) {
+      /* Only the full-screen (narrow) chat is modal and keeps focus inside. */
+      if (wide || event.key !== "Tab" || !panel) {
         return;
       }
 
@@ -136,19 +163,29 @@ export function ChatWidget() {
       }
     };
 
-    const wide = window.matchMedia("(min-width: 768px)").matches;
+    /* On narrow screens the chat covers the page: lock scrolling and make the page behind it inert,
+       so screen readers and keyboards stay in the chat. */
+    const behind = wide
+      ? []
+      : [...document.querySelectorAll<HTMLElement>("body > header, main#content")];
     const previousOverflow = document.body.style.overflow;
     if (!wide) {
       document.body.style.overflow = "hidden";
+    }
+    for (const element of behind) {
+      element.inert = true;
     }
 
     document.addEventListener("keydown", onKey);
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = previousOverflow;
+      for (const element of behind) {
+        element.inert = false;
+      }
       previouslyFocused?.focus();
     };
-  }, [open, setOpen]);
+  }, [open, setOpen, wide]);
 
   const ask = (text: string) => {
     const trimmed = text.trim().slice(0, maxCharacters);
@@ -158,6 +195,8 @@ export function ChatWidget() {
     clearError();
     sendMessage({ text: trimmed });
     setInput("");
+    /* Keep keyboard and screen-reader users in the chat (a starter button disappears once clicked). */
+    inputRef.current?.focus();
   };
 
   return (
@@ -168,7 +207,7 @@ export function ChatWidget() {
             id={panelId}
             ref={panelRef}
             role="dialog"
-            aria-modal="true"
+            aria-modal={wide ? undefined : true}
             aria-label="Chat"
             className="fixed inset-0 z-30 flex flex-col bg-background md:inset-auto md:right-6 md:top-24 md:h-[min(36rem,calc(100dvh-8rem))] md:w-[380px] md:rounded-[2rem] md:border md:border-foreground/10"
             initial={{ opacity: 0, y: 16 }}
@@ -216,13 +255,20 @@ export function ChatWidget() {
                   </p>
                 ))
               )}
-              {busy ? <p className="text-sm text-muted">Writing…</p> : null}
+              {busy ? (
+                <p className="text-sm text-muted" aria-hidden="true">
+                  Writing…
+                </p>
+              ) : null}
               {error ? (
                 <p className="text-sm text-foreground" role="alert">
                   The chat could not answer just now.
                 </p>
               ) : null}
             </div>
+            <p className="sr-only" aria-live="polite">
+              {announcement}
+            </p>
             <form
               className="border-t border-foreground/10 p-4"
               onSubmit={(event) => {
@@ -241,7 +287,6 @@ export function ChatWidget() {
                   maxLength={maxCharacters}
                   rows={2}
                   placeholder="Ask about the work"
-                  disabled={busy}
                   onChange={(event) => setInput(event.target.value)}
                   onKeyDown={(event) => {
                     if (event.key === "Enter" && !event.shiftKey) {
