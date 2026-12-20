@@ -26,10 +26,12 @@ export function ContactLinks({
   email,
   linkedin,
   github,
+  resume,
 }: {
   email: string;
   linkedin: string;
   github: string;
+  resume: string;
 }) {
   return (
     <div className="flex flex-wrap items-center gap-3">
@@ -44,6 +46,7 @@ export function ContactLinks({
       </a>
       <OutlineLink href={linkedin} label="LinkedIn" />
       <OutlineLink href={github} label="GitHub" />
+      <OutlineLink href={resume} label="Resume" />
     </div>
   );
 }
