@@ -3,8 +3,8 @@
  */
 export const profile = {
   name: "Isaac Angulo Gomez",
-  role: "AI Engineer | Software Engineer",
-  pitch: "I build and ship AI and web software end to end, with a security background from the Marine Corps.",
+  role: "Information Technology Specialist",
+  pitch: "IT specialist with a Marine Corps network and security background, now building AI-assisted software and agent systems.",
   email: "isaac.angulogomez@gmail.com",
   linkedin: "https://www.linkedin.com/in/isaac-angulo-gomez-8aa9b61b0/",
   github: "https://github.com/IsaacAGz",
@@ -37,53 +37,96 @@ export const profile = {
       dates: "Issued Dec 2026, expires Dec 2029",
     },
   ],
+  /* The resume's groups and wording (IT resume, 2026-12-19), then the AI tools Isaac listed. */
   skillGroups: [
     {
-      name: "Languages",
-      items: ["Python", "TypeScript", "JavaScript", "C", "C++", "Java", "SQL", "PowerFX", "HTML", "CSS"],
+      name: "Helpdesk and desktop support",
+      items: [
+        "Workstation Deployment",
+        "Hardware/Software Diagnostics",
+        "Peripherals",
+        "Mobile Devices",
+        "Network Connectivity Troubleshooting",
+        "Windows 10/11",
+        "Remote Desktop Tools",
+        "MFA",
+      ],
     },
     {
-      name: "AI and machine learning",
+      name: "System and account administration",
+      items: ["Active Directory", "Windows Server", "Linux CLI", "M365 / SharePoint"],
+    },
+    {
+      name: "Cybersecurity and compliance",
+      items: [
+        "Cyber SecOps",
+        "Patch Management",
+        "Endpoint Security",
+        "Vulnerability Remediation Support",
+        "Access Control (RBAC, SAARs)",
+      ],
+    },
+    {
+      name: "IT operations and documentation",
+      items: [
+        "Linux",
+        "Ticket Management Workflows",
+        "Asset Inventory Tracking",
+        "License Management",
+        "Technical SOPs",
+        "System Architecture Diagrams",
+      ],
+    },
+    {
+      name: "Networking fundamentals",
+      items: ["TCP/IP", "DNS", "DHCP", "VPNs", "Socket Networking", "Network Hardware & Wiring"],
+    },
+    {
+      name: "Software development",
+      items: [
+        "AWS",
+        "Azure",
+        "Git/GitHub",
+        "Java",
+        "Python",
+        "C/C++",
+        "HTML",
+        "CSS",
+        "Next.js",
+        "React",
+        "Vue",
+        "Cursor",
+        "LangChain",
+      ],
+    },
+    {
+      name: "AI tools",
       items: ["PyTorch", "TensorFlow", "YOLO11", "DINOv2", "Hugging Face"],
     },
-    {
-      name: "Frameworks and data",
-      items: [
-        "FastAPI",
-        "Node.js",
-        "Express",
-        "React",
-        "Next.js",
-        "Astro",
-        "Vue",
-        "REST APIs",
-        "Kafka",
-        "PostgreSQL",
-        "SQLite",
-        "MySQL",
-        "Redis",
-      ],
-    },
-    {
-      name: "Tooling and DevOps",
-      items: [
-        "Git/GitHub",
-        "GitHub Actions (CI/CD)",
-        "Docker",
-        "pytest",
-        "Vitest",
-        "Linux/Bash",
-        "AWS (EC2, SQS, SES, S3)",
-        "Azure",
-        "Cloudflare",
-      ],
-    },
-    {
-      name: "Systems and networking",
-      items: ["Cisco", "TCP/IP", "DNS", "DHCP", "VPNs", "Active Directory", "VMware ESXi"],
-    },
   ],
+  /* The two jobs in the IT resume's wording, then the freelance work (Isaac, 2026-12-19). */
   experience: [
+    {
+      role: "Helpdesk Technician",
+      org: "Turning Point Therapeutics",
+      dates: "Jan 2022 — Aug 2022",
+      outcomes: [
+        "Tier 1/2 end-user support for Windows and macOS; tickets tracked in ServiceNow and complex issues escalated to system administrators.",
+        "Created knowledge base articles, end-user documentation and onboarding guides.",
+        "On/offboarding of users with correct permissions and hardware issuing.",
+      ],
+    },
+    {
+      role: "Cyber Network Operator | Data Network Specialist",
+      org: "United States Marine Corps",
+      dates: "Jan 2017 — June 2021",
+      outcomes: [
+        "Administered user accounts, access permissions, password resets and group memberships in Active Directory under approved security workflows; access control with RBAC and SAARs.",
+        "Designed, installed and configured Cisco networking equipment, and configured network traffic security policies.",
+        "Maintained enterprise server infrastructure and virtualized stacks (VMware ESXi and Linux servers), supporting system patching, endpoint configuration and end-of-life hardware refresh tracking.",
+        "I hold an active DoD Secret clearance and am a US citizen.",
+      ],
+    },
     {
       role: "Full Stack Engineer",
       org: "Freelance",
@@ -91,26 +134,6 @@ export const profile = {
       outcomes: [
         "Designed and published a warehouse management system for an international logistics company to track incoming shipments and outgoing processing (PowerApps, Power Automate, SharePoint).",
         "Designed and built a full-stack card scanner that detects and identifies Magic cards in photos and video (Python, FastAPI, YOLO11, OpenCV, DINOv2, FAISS, Docker, SQLite), with tests in pytest.",
-      ],
-    },
-    {
-      role: "Helpdesk Technician",
-      org: "Turning Point Therapeutics",
-      dates: "Jan 2022 — Aug 2022",
-      outcomes: [
-        "Supported Windows and Mac users on software, hardware, printers, and network access, and tracked tickets in ServiceNow through resolution or escalation.",
-        "Wrote knowledge-base articles and onboarding guides, and handled account permissions and equipment when people joined or left.",
-      ],
-    },
-    {
-      role: "Cyber Network Operator | Data Network Specialist",
-      org: "United States Marine Corps, Marine Corps Air Station Miramar",
-      dates: "Jan 2017 — June 2021",
-      outcomes: [
-        "Supported aviation defense and communication equipment, networks and servers for 300+ users in garrison and tactical environments.",
-        "Designed, installed and secured Cisco networks under traffic security policies; managed Active Directory accounts and permissions, Linux servers and VMware ESXi servers.",
-        "Worked with cross-functional technical teams to troubleshoot defects, execute patch deployments and document system baselines.",
-        "I hold an active DoD Secret clearance and am a US citizen.",
       ],
     },
   ],
@@ -136,6 +159,14 @@ export const profile = {
       ],
       image: "/work/power-meals.webp",
       liveUrl: "https://staging.powermealstj.com",
+    },
+    {
+      name: "Multi-Agent AI Operations Environment",
+      summary:
+        "A personal environment on my own Linux machine where 13 role-separated Claude Code agents (assistant, planner, developers, testers, job-search helper, pixel artist) share a markdown vault and hand work to each other through mailbox files. Each agent has a short allow list; anything that leaves the machine or cannot be undone needs my approval; developer agents work only on git branches, and separate tester agents write reports. Text from email and web pages is treated as information, never as instructions, and remote access runs only over a Tailscale private network with an identity check and a PIN.",
+      /* TODO(Isaac): no screenshot yet. Add `image` and `imageAlt` when one exists (no agent names with private notes,
+         mailbox text, emails, tokens or addresses in it). The card shows a placeholder until then. */
+      stack: ["Claude Code", "tmux", "Node.js", "Tailscale"],
     },
     {
       name: "Card Scanner",

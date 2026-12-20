@@ -2,9 +2,9 @@ import { profile } from "@/content/profile";
 
 /**
  * How the site presents itself to search engines and link previews.
- * The headline is Isaac's wording for titles and previews (2026-12-17); the page copy stays in profile.ts.
+ * The headline is the role in profile.ts (Isaac, 2026-12-19: "Information Technology Specialist").
  */
-const headline = "AI Engineer";
+const headline = profile.role;
 
 export const site = {
   url: "https://isaacangulo.com",

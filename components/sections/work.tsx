@@ -38,15 +38,18 @@ function ProjectLinks({
   );
 }
 
-function ProjectFrame({ image, alt }: { image?: string; alt: string }) {
+/* A project without a screenshot yet shows a plain placeholder in the same frame. */
+function ProjectFrame({ image, alt }: { image?: string; alt?: string }) {
   return (
     <div
-      className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-foreground/10"
+      className="relative flex aspect-[16/10] items-center justify-center overflow-hidden rounded-2xl border border-foreground/10"
       aria-hidden={image ? undefined : true}
     >
       {image ? (
-        <Image src={image} alt={alt} fill sizes="(min-width: 768px) 22rem, 100vw" className="object-cover object-top" />
-      ) : null}
+        <Image src={image} alt={alt ?? ""} fill sizes="(min-width: 768px) 22rem, 100vw" className="object-cover object-top" />
+      ) : (
+        <p className="font-mono text-xs tracking-[0.15em] text-muted uppercase">Screenshot coming soon</p>
+      )}
     </div>
   );
 }
@@ -115,7 +118,7 @@ function ProjectCard({
             repoUrl={"repoUrl" in project ? project.repoUrl : undefined}
           />
         </div>
-        <ProjectFrame image={projectImage(project)} alt={project.imageAlt} />
+        <ProjectFrame image={projectImage(project)} alt={"imageAlt" in project ? project.imageAlt : undefined} />
       </div>
     </ProjectShell>
   );
