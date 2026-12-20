@@ -26,11 +26,16 @@ export function SectionFrame({
         ? "pb-24 md:pb-36 pt-[calc(var(--big-word-size)+2.5rem)]"
         : "py-24 md:py-36";
 
+  /* A menu jump lands the section's heading at the scroll padding (6rem, just under the header), not the section's
+     top: the negative margin skips the space above the heading. With a band, the heading is the fixed band, which
+     locks 40px below the section's top (middle-name.tsx); otherwise it is the big word, after the top padding. */
+  const landing = bandSpace ? "-scroll-mt-10" : "-scroll-mt-24 md:-scroll-mt-36";
+
   return (
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className={`relative overflow-clip scroll-mt-28 px-4 md:px-6 ${spacing} ${tone === "ink" ? "ink" : ""}`}
+      className={`relative min-h-svh overflow-clip px-4 md:px-6 ${landing} ${spacing} ${tone === "ink" ? "ink" : ""}`}
     >
       <h2 id={`${id}-title`} className="sr-only">
         {title}
