@@ -8,6 +8,8 @@ export const profile = {
   email: "isaac.angulogomez@gmail.com",
   linkedin: "https://www.linkedin.com/in/isaac-angulo-gomez-8aa9b61b0/",
   github: "https://github.com/IsaacAGz",
+  /* Byte-for-byte copy of Isaac's resume (never edited); replace the file to update it. */
+  resumeUrl: "/Isaac-Angulo-Gomez-Resume.pdf",
   about: [
     "I live in San Diego and finished a Bachelor of Applied Arts and Sciences in Computer Science at San Diego State University in May 2026. I build web platforms, and the APIs and databases behind them.",
     "I like following a request from the screen through the data and out to a deployment someone can actually open.",

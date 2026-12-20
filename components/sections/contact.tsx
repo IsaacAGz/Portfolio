@@ -21,6 +21,7 @@ export function ContactSection() {
               email={profile.email}
               linkedin={profile.linkedin}
               github={profile.github}
+              resume={profile.resumeUrl}
             />
           </div>
         </Reveal>
