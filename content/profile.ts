@@ -165,7 +165,7 @@ export const profile = {
     {
       name: "Multi-Agent AI Operations Environment",
       summary:
-        "A personal environment on my own Linux machine where 13 role-separated Claude Code agents (assistant, planner, developers, testers, job-search helper, pixel artist) share a markdown vault and hand work to each other through mailbox files. Each agent has a short allow list; anything that leaves the machine or cannot be undone needs my approval; developer agents work only on git branches, and separate tester agents write reports. Text from email and web pages is treated as information, never as instructions, and remote access runs only over a Tailscale private network with an identity check and a PIN.",
+        "A personal environment on my own Linux machine where 11 role-separated Claude Code agents (assistant, planner, developers, testers, job-search helper, pixel artist) share a markdown vault and hand work to each other through mailbox files. Each agent has a short allow list; anything that leaves the machine or cannot be undone needs my approval; developer agents work only on git branches, and separate tester agents write reports. Text from email and web pages is treated as information, never as instructions, and remote access runs only over a Tailscale private network with an identity check and a PIN.",
       imageAlt:
         "Pixel-art map of the environment: four rooms named Ghost Kitchen Services, Portfolio, Power Meals and Studio, each with agents at their stations under name labels.",
       stack: ["Claude Code", "tmux", "Node.js", "Tailscale"],
