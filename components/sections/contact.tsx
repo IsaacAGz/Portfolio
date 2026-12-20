@@ -5,10 +5,12 @@ import { profile } from "@/content/profile";
 
 export function ContactSection() {
   return (
+    /* At least one screen tall, so a menu jump can bring the heading to the top even though this is the last section.
+       The negative margin skips the top padding, as in SectionFrame. */
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="ink relative overflow-clip scroll-mt-28 px-4 pt-12 pb-16 md:px-6 md:pt-16 md:pb-20"
+      className="ink relative min-h-svh overflow-clip -scroll-mt-12 px-4 md:-scroll-mt-16 pt-12 pb-16 md:px-6 md:pt-16 md:pb-20"
     >
       <h2 id="contact-title" className="sr-only">
         Contact
